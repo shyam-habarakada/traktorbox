@@ -1,5 +1,5 @@
 [project]
-name = "trakordbox"
+name = "traktorbox"
 version = "0.1.0"
 description = "Sync rekordbox playlists and cues into Traktor Pro 4's collection.nml"
 readme = "README.md"
@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [project.scripts]
-trakordbox = "trakordbox.cli:main"
+traktorbox = "traktorbox.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

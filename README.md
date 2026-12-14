@@ -1,16 +1,23 @@
-# trakordbox
+# traktorbox
+
+> [!WARNING]
+> **Work in progress.** This tool writes to your Traktor `collection.nml`. It verifies its output and makes a
+> backup before every write, but it has only been tested on one library (macOS, rekordbox 7, Traktor Pro 4.5.1).
+> Keep your own backups. See the [TODO list](#todo) for what's missing.
 
 Sync rekordbox 7 playlists and cues into Traktor Pro 4 (`collection.nml`). Music files stay where they are;
-tracks are matched by absolute path.
+tracks are matched by absolute path. Currently one-way: rekordbox → Traktor.
+
+Requires macOS, [uv](https://docs.astral.sh/uv/), rekordbox 7 and Traktor Pro 4.
 
 ## Usage
 
 ```bash
 uv sync
-uv run trakordbox sync --dry-run   # what would change; touches nothing
-uv run trakordbox sync             # quit Traktor first
-uv run trakordbox backups          # list backups
-uv run trakordbox restore          # put the latest backup back (itself backed up first)
+uv run traktorbox sync --dry-run   # what would change; touches nothing
+uv run traktorbox sync             # quit Traktor first
+uv run traktorbox backups          # list backups
+uv run traktorbox restore          # put the latest backup back (itself backed up first)
 ```
 
 The collection is found automatically: the most recently written
@@ -32,7 +39,7 @@ The collection is found automatically: the most recently written
 4. Verifies the result before writing. It checks that every existing track is unchanged or only has cues added,
    that Traktor's own playlists and settings are identical, and that every playlist entry points at a real track.
    If any check fails, nothing is written.
-5. Backs up the current file to `<Traktor folder>/Backup/trakordbox/` (keeps the last 30), then replaces it
+5. Backs up the current file to `<Traktor folder>/Backup/traktorbox/` (keeps the last 30), then replaces it
    atomically.
 
 ## Conversion details
@@ -53,8 +60,32 @@ A `:` in a filename (shown as `/` in Finder) is written as `//`, the same way Tr
 **Re-syncing.** Running `sync` again rebuilds the rekordbox playlists. Cues are only copied to tracks
 that have none in Traktor, so cue edits made in rekordbox *after* the first sync aren't picked up yet.
 
-Not handled yet: flexible (variable-tempo) beatgrids (these get one anchor and BPM), rekordbox smart playlists,
-colours, Traktor → rekordbox.
+## TODO
+
+Done:
+
+- [x] Read rekordbox 7 library (tracks, playlists, cues, beatgrids) via pyrekordbox
+- [x] Match tracks by path (case-insensitive, Traktor's `:` → `//` escaping)
+- [x] Mirror rekordbox playlists and folders into Traktor
+- [x] Copy hotcues, memory cues and loops, with the +28 ms MP3 offset confirmed by ear
+- [x] Add rekordbox-only tracks to the Traktor collection
+- [x] Safety: Traktor-running check, output verification, backups, atomic write, `restore`
+
+Next:
+
+- [ ] **Reverse sync (Traktor → rekordbox)**: playlists, cues and new tracks (rekordbox XML import or
+      pyrekordbox `commit()`)
+- [ ] **Flexible beatgrid support**: map variable-tempo rekordbox grids (~10% of tracks) to Traktor 4
+      multi-marker grids. The NML format needs confirming from a Traktor-made flexible grid first
+- [ ] Re-sync cues edited in rekordbox after the first sync (today cues are only added to tracks with none)
+- [ ] Conflict policy when both sides changed cues/grids
+- [ ] Remove stale entries traktorbox created earlier (e.g. tracks deleted from rekordbox)
+- [ ] rekordbox smart playlists → Traktor smartlists
+- [ ] Cue colours, track colours, memory-cue names
+- [ ] Confirm the MP3 offset rule across encoders (all measured files had valid LAME tags)
+- [ ] Optionally write rekordbox beatgrids over Traktor's for tracks in both libraries
+- [ ] External drives (`/Volumes/...`): only exercised in tests so far
+- [ ] Windows paths
 
 ## Development
 

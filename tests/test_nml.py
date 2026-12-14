@@ -3,8 +3,8 @@ from datetime import date
 import pytest
 from lxml import etree
 
-from trakordbox import nml
-from trakordbox.model import Cue, Grid, Library, Playlist, Track
+from traktorbox import nml
+from traktorbox.model import Cue, Grid, Library, Playlist, Track
 
 M = "/Users/me/Music"
 

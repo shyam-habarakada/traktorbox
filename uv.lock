@@ -609,7 +609,7 @@ wheels = [
 ]
 
 [[package]]
-name = "trakordbox"
+name = "traktorbox"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

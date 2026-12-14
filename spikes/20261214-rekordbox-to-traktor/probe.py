@@ -22,7 +22,7 @@ def norm(p: str) -> str:
 
 
 def nml_path(loc) -> str:
-    # DIR="/:Users/:shyam/:Music/:" FILE="x.mp3" VOLUME="Macintosh HD"
+    # DIR="/:Users/:me/:Music/:" FILE="x.mp3" VOLUME="Macintosh HD"
     d = loc.get("DIR", "").replace("/:", "/")
     vol = loc.get("VOLUME", "")
     p = d + loc.get("FILE", "")

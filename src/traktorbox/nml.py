@@ -245,7 +245,7 @@ def _playlist_nodes(parent, playlists: list[Playlist], key_by_id, stats):
             else:
                 stats["playlist entries skipped (file not on disk)"] += 1
         # Stable UUID per playlist path so re-runs don't churn Traktor's playlist identity.
-        uid = uuid.uuid5(uuid.NAMESPACE_URL, "trakordbox:" + "/".join(_node_path(node))).hex
+        uid = uuid.uuid5(uuid.NAMESPACE_URL, "traktorbox:" + "/".join(_node_path(node))).hex
         pl = _sub(node, "PLAYLIST", ENTRIES=len(pks), TYPE="LIST", UUID=uid)
         for pk in pks:
             _sub(_sub(pl, "ENTRY"), "PRIMARYKEY", TYPE="TRACK", KEY=pk)

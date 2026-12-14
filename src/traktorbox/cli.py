@@ -1,9 +1,9 @@
-"""trakordbox CLI.
+"""traktorbox CLI.
 
-  trakordbox sync            # rekordbox -> Traktor, with backup + verification
-  trakordbox sync --dry-run  # show what would change; writes nothing
-  trakordbox backups         # list backups
-  trakordbox restore [FILE]  # put a backup back (latest by default)
+  traktorbox sync            # rekordbox -> Traktor, with backup + verification
+  traktorbox sync --dry-run  # show what would change; writes nothing
+  traktorbox backups         # list backups
+  traktorbox restore [FILE]  # put a backup back (latest by default)
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from . import nml
 from .rekordbox import RekordboxReader
 
 NI_DIR = Path.home() / "Documents" / "Native Instruments"
-BACKUP_SUBDIR = "Backup/trakordbox"
+BACKUP_SUBDIR = "Backup/traktorbox"
 KEEP_BACKUPS = 30
 
 
@@ -68,7 +68,7 @@ def make_backup(collection: Path) -> Path:
 
 
 def atomic_write(target: Path, data: bytes) -> None:
-    tmp = target.with_name(f".{target.name}.trakordbox-tmp")
+    tmp = target.with_name(f".{target.name}.traktorbox-tmp")
     with open(tmp, "wb") as f:
         f.write(data)
         f.flush()
@@ -161,7 +161,7 @@ def cmd_restore(args) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="trakordbox", description=__doc__,
+    ap = argparse.ArgumentParser(prog="traktorbox", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--collection", help="path to collection.nml or its Traktor folder (default: auto)")
     sub = ap.add_subparsers(dest="cmd", required=True)
