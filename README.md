@@ -51,7 +51,7 @@ The collection is found automatically: the most recently written
 | Loop | Loop cue (`TYPE=5`) |
 | Key (Camelot or classic) | `MUSICAL_KEY` 0–23 |
 | Rating 0–5 | `RANKING` ×51 |
-| Cue/grid position on MP3s | **+28 ms** (measured and confirmed by ear, see the spike) |
+| Cue/grid position on MP3s | **+28 ms** (median over 1,055 MP3s on Traktor 4.5.1 vs rekordbox 7, confirmed by ear) |
 
 **Paths.** Tracks are matched case-insensitively, as macOS volumes are by default. rekordbox can remember
 `AIR - x.mp3` after the file has been renamed to `Air - x.mp3`. New entries use the spelling actually on disk.
@@ -93,4 +93,4 @@ Next:
 uv run pytest
 ```
 
-Research and measurements: [spikes/20261214-rekordbox-to-traktor](spikes/20261214-rekordbox-to-traktor/README.md).
+The original research spike (probes, offset measurements) was removed from the tree; it is in the git history at commit `c41a89d`.

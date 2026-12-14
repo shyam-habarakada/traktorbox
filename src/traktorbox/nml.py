@@ -19,8 +19,8 @@ from .model import Grid, Library, Playlist, Track
 ROOT_FOLDER = "rekordbox"
 BOOT_VOLUME = "Macintosh HD"
 
-# Measured on Traktor 4.5.1 vs rekordbox 7 (see spikes/20261214-rekordbox-to-traktor) and
-# confirmed by ear: Traktor positions on MP3s sit ~28 ms later than rekordbox's.
+# Measured on Traktor 4.5.1 vs rekordbox 7 (median over 1,055 MP3 beatgrids; research spike
+# in git history at c41a89d) and confirmed by ear: Traktor positions on MP3s sit ~28 ms later than rekordbox's.
 MP3_OFFSET_MS = 28.0
 
 # rekordbox djmdCue.Kind -> Traktor HOTCUE slot. rekordbox skips 4: A,B,C = 1,2,3; D..H = 5..9.
